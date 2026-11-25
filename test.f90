@@ -42,6 +42,11 @@ program test ! compile using gfortran -g -O0 -Wall -fcheck=all -fmax-errors=1 -s
     end do
     close(unit)
 
+    open(unit, file = 'uniform_correlation.txt', status = 'replace', position = 'rewind', action = 'write')
+    do i = 1, N - 1
+        write(unit, fmt = *) Xvals(i), ", ", Xvals(i + 1) ! writes a pair of numbers together for a first-return plot
+    end do
+
     Xvals = box_muller(Xvals, N, Xstats(1), sqrt(Xstats(2))) ! uses the box-muller method to generate numbers
     Xstats = stats(Xvals, N) ! calculates stats, prints to screen
     print*, " "

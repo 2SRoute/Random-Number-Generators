@@ -21,6 +21,26 @@ plt.ylabel("Probability")
 plt.show()
 
 x, y = np.loadtxt(
+    fname = 'uniform_correlation.txt',
+    delimiter = ',',
+    unpack = True
+)
+
+plt.scatter(
+    x,
+    y,
+    color = '#AA00FF',
+    s = 4,
+    linewidths = 0.67
+)
+
+plt.title("1st Return Plot of Uniformly Generated Numbers")
+plt.xlabel("X")
+plt.ylabel("X + 1")
+
+plt.show()
+
+x, y = np.loadtxt(
     fname = 'normal_distribution.txt',
     delimiter = ',',
     unpack = True
