@@ -3,7 +3,7 @@ program test ! compile with gfortran -g -O0 -Wall -fcheck=all -fmax-errors=1 -st
     implicit none
     real(kind = srk), parameter :: A = 1570, B = 2864, C = 7069, M = 2**32 - 1
     real(kind = srk) :: X = 2007
-    integer, parameter :: N = 10000
+    integer, parameter :: N = 1000000
     integer :: i, unit = 50, label, bins = 100
     real(kind = srk), dimension(:), allocatable :: Xvals, Xstats, uniform
     real(kind = srk) :: min, max, width

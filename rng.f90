@@ -34,15 +34,16 @@ function quad_cong(X, A, B, C, M)
     quad_cong = mod(A*X**2 + B*X + C, M) ! takes remainder of quadratically-calculated number divided by M
 end function
 
-function stats(X, N) ! calculates mean, variance, and standard error of an array of generated numbers
+function stats(X) ! calculates mean, variance, and standard error of an array of generated numbers
     implicit none
-    integer, intent(in) :: N
-    real(kind = srk), dimension(N), intent(in) :: X
+    integer :: N, i
+    real(kind = srk), dimension(:), intent(in) :: X
     real(kind = srk) :: sum, sq_sum
-    integer :: i
     real(kind = srk), dimension(3) :: stats
 
-    do i = 1, N
+    N = size(X)
+
+    do i = 1, N ! iterates to calculate sum and square sum
         sum = sum + X(i)
         sq_sum = sq_sum + X(i)**2
     end do

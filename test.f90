@@ -3,7 +3,7 @@ program test ! compile using gfortran -g -O0 -Wall -fcheck=all -fmax-errors=1 -s
     implicit none
     real(kind = srk), parameter :: A = 1570, B = 2864, M = 2**32 - 1 ! rng parameters
     real(kind = srk) :: X = 2007 ! seeds
-    integer, parameter :: N = 10000 ! total number of numbers to generate
+    integer, parameter :: N = 1000000 ! total number of numbers to generate
     integer :: i, unit = 50
     real(kind = srk), dimension(:), allocatable :: Xvals, Xstats ! storage arrays for holding numbers
     real(kind = srk) :: min, max, width ! parameters for binning data
@@ -17,7 +17,7 @@ program test ! compile using gfortran -g -O0 -Wall -fcheck=all -fmax-errors=1 -s
     end do
 
     allocate(Xstats(3)) ! calculates stats of the generated numbers, prints to screen
-    Xstats = stats(Xvals, N)
+    Xstats = stats(Xvals)
     print*, "Linear-congruential Algorithm:"
     print*, "Mean: ", Xstats(1)
     print*, "Variance: ", Xstats(2)
@@ -48,7 +48,7 @@ program test ! compile using gfortran -g -O0 -Wall -fcheck=all -fmax-errors=1 -s
     end do
 
     Xvals = box_muller(Xvals, N, Xstats(1), sqrt(Xstats(2))) ! uses the box-muller method to generate numbers
-    Xstats = stats(Xvals, N) ! calculates stats, prints to screen
+    Xstats = stats(Xvals) ! calculates stats, prints to screen
     print*, " "
     print*, "Box-Muller Algorithm:"
     print*, "Mean: ", Xstats(1)
