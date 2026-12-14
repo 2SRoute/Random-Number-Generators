@@ -6,9 +6,9 @@ contains
 function lin_cong(X, A, B, M)
     implicit none
     real(kind = srk), intent(in) :: X, A, B, M ! X = seed value; A, B are for determining equation of line of numbers
-    real(kind = srk) :: lin_cong
+    integer :: lin_cong
 
-    lin_cong = mod(A*X + B, M) ! Returns the 'remainder' of the number divided by M
+    lin_cong = int(mod(A*X + B, M)) ! Returns the 'remainder' of the number divided by M
 end function
 
 function box_muller(array, N, mean, std_deviation) ! calculates normally-distributed numbers
@@ -29,9 +29,9 @@ end function
 function quad_cong(X, A, B, C, M)
     implicit none
     real(kind = srk), intent(in) :: X, A, B, C, M ! X = seed value, A, B = parameters for equation of line of numbers
-    real(kind = srk) :: quad_cong
+    integer :: quad_cong
 
-    quad_cong = mod(A*X**2 + B*X + C, M) ! takes remainder of quadratically-calculated number divided by M
+    quad_cong = int(mod(A*X**2 + B*X + C, M)) ! takes remainder of quadratically-calculated number divided by M
 end function
 
 function stats(X) ! calculates mean, variance, and standard error of an array of generated numbers
