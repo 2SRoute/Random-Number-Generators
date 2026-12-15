@@ -12,17 +12,31 @@ program test ! compile using gfortran -g -O0 -Wall -fcheck=all -fmax-errors=1 -s
     integer(kind = srk), dimension(:), allocatable :: uniform, normal ! bins for uniformly- and normally-distributed numbers
 
     ! checks if numbers follow hull-dobell theorem:
+    print*, "Hull-Dobell Theorem:"
     ! 1. B and M must be coprime
-    if (hcf(B, M) == 0) then
+    if (hcf(B, M) == 1) then
         print*, "B and M are co-prime"
     else
         print*, "B and M are not co-prime"
     end if
 
     ! 2. A - 1 is divisible by every prime factor of M
-    
-    ! 3. A - 1 is divisible by 4 if M has a factor of 4
+    if (primes(A - 1, M) > 0) then
+        print*, "A - 1 is divisible by all prime factors of M"
+    else
+        print*, "A - 1 is not divisible by all prime factors of M"
+    end if
 
+    ! 3. A - 1 is divisible by 4 if M has a factor of 4
+    if (fourfactor(A - 1, M) > 0) then
+        print*, "A - 1 and M are both divisible by four"
+    end if
+    if (fourfactor(A - 1, M) == 0) then
+        print*, "Neither M nor A - 1 are divisible by four"
+    end if
+    if (fourfactor(A - 1, M) < 0) then
+        print*, "M is divisible by four, but not A - 1"
+    end if
 
     allocate(Xvals(N)) ! holds generated numbers
     allocate(Xvals_N(N)) ! holds normalised numbers
@@ -34,6 +48,7 @@ program test ! compile using gfortran -g -O0 -Wall -fcheck=all -fmax-errors=1 -s
 
     allocate(Xstats(3)) ! calculates stats of the generated numbers, prints to screen
     Xstats = stats(Xvals_N)
+    print*, " "
     print*, "Linear-congruential Algorithm:"
     print*, "Mean: ", Xstats(1)
     print*, "Variance: ", Xstats(2)
@@ -109,31 +124,55 @@ program test ! compile using gfortran -g -O0 -Wall -fcheck=all -fmax-errors=1 -s
         hcf = int(x)
     end function
 
-    subroutine primes(A, M) ! finds prime factors of M and checks if A - 1 is divisible by them
+    function primes(A, M) ! finds prime factors of M and checks if is divisible by them
         implicit none
         real(kind = srk), intent(in) :: A, M
-        real(kind = srk) :: x = 2, y
+        integer :: x = 2, y
         integer :: i = 0, j = 0
+        integer :: primes
 
-        y = M
+        y = int(M) ! first finds even factors of M
         do while (mod(y, x) == 0)
-            y = y/2.0_srk
-            i = i + 1
-            if (mod(A - 1, y) == 0) then
-                j = j + 1
+            y = y/x
+            i = i + 1 ! counts number of factors
+            if (mod(int(A - 1), y) == 0) then ! checks if A is divisible by current factor
+                j = j + 1 ! counts number of factors of A
             end if
         end do
 
-        x = 3
+        y = int(M)
+        x = 3 ! finds odd factors of M
         do while (x**2 <= M)
             do while (mod(y, x) == 0)
                 y = y/x
-                i = i + 1
-                if (mod(A - 1, y) == 0) then
-                    j = j + 1
+                i = i + 1 ! counts number of factors
+                if (mod(int(A - 1), y) == 0) then ! checks if A is divisible by current factor
+                    j = j + 1 ! counts number of factors of A
                 end if
             end do
             x = x + 2
         end do
-    end subroutine
+
+        if (i == j) then ! if i == j then A is divisible by all prime factors of M
+            primes = 1
+        else
+            primes = 0
+        end if
+    end function
+
+    function fourfactor(A, M) ! checks if M is a multiple of 4, and then checks if A is a multiple of 4
+        implicit none
+        real(kind = srk), intent(in) :: A, M
+        integer :: fourfactor
+
+        if (mod(int(M), 4) == 0) then
+            if (mod(int(A), 4) == 0) then
+                fourfactor = 1
+            else
+                fourfactor = -1
+            end if
+        else
+            fourfactor = 0
+        end if
+    end function
 end program
